@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 — 2026-11-21
+
+- Setup now uses a browser sign-in: `hermes mcp add mumo --url https://mumo.chat/api/mcp/oauth --auth oauth`, allow access in the browser, answer `Y` to enable the tools. No API key is needed. The tools, billing and limits are the same.
+- Installing the skill from the hub no longer asks for an API key.
+- A server already set up with an API key keeps working. The key path stays for a gateway on a server, a messaging bot or an unattended run; the README and `config/mumo.yaml` describe it.
+- `SKILL.md` setup text and the README updated to match.
+
 ## 0.9.0 — 2026-11-21
 
 Coordinated client release rendered from the mumo-mcp 0.9.0 baseline. It goes with mumo MCP server 1.4.0.
