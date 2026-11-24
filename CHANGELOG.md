@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.1 — 2026-11-24
+
+Skill notes for mumo MCP server 1.6.0.
+
+- A failed model's line now shows its error code and a short sentence saying what happened, and a response that did not finish normally shows a short state. The skill's notes describe the new lines.
+- A compact re-read shows the model and how it ended, without token counts.
+- A result that begins `Error: internal_error` means mumo itself failed. The skill tells the agent to say so and not to change the arguments.
+- A round's web link appears once, in the header.
+
 ## 0.10.0 — 2026-11-21
 
 - Setup now uses a browser sign-in: `hermes mcp add mumo --url https://mumo.chat/api/mcp/oauth --auth oauth`, allow access in the browser, answer `Y` to enable the tools. No API key is needed. The tools, billing and limits are the same.
