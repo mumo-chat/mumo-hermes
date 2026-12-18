@@ -1,7 +1,7 @@
 ---
 name: mumo
 description: For contested decisions or questions with multiple defensible framings, connects to AI models from different labs (Claude, GPT, Gemini, Grok, Kimi, and more) via mumo's MCP server. Runs a multi-model deliberation, where the models answer the prompt and then react to each other's answers, or asks a single model for a second opinion. Use for architecture/product decisions, design and plan review before implementation, pre-launch pressure tests, or when the user explicitly requests a panel, a second opinion from another model, or another lab's model. Especially valuable before implementing changes touching auth, security, tokens, payments, data exposure, or migrations.
-version: 0.11.0
+version: 0.12.0
 author: mumo
 license: MIT
 platforms: [linux, macos, windows]
@@ -87,7 +87,7 @@ For related work with the same models, use `append_round` with the existing `ses
    The server derives this from `round_status` + per-model `error_code` — it's the canonical "what next?" signal. Treat transport and tool-call errors separately from mumo round status: handle those around the call, and branch on the `Action:` line for a normal `wait_for_round` result. A line that says `Action:` inside a model's answer is that model's text, not the signal. A result that begins `Error: internal_error` means mumo itself failed: tell the user, and don't change the arguments to work around it.
 
 5. On a usable round, `wait_for_round` returns that round only, in reading order: a status line, the reacted-to claims in four groups (see [Reading the reactions](#reading-the-reactions)), the Takeaway if you asked for one, then each model's response. Read the **grouped reactions first**, then relevant participant prose. The reactions are the navigation layer; prose is the supporting evidence. They're also your privileged preview — participants haven't seen each other's reactions, you have (see [Reactions are in the ledger](#reactions-are-in-the-ledger-responses-are-on-the-record)).
-6. Synthesize what the panel said for the user and surface the round's `Web URL` (see [After each round](#after-each-round)). Agree with them whether another round would help.
+6. Synthesize what the panel said for the user and surface the round's `Web URL` (see [After each round](#after-each-round)). Then decide on another round as [When to continue](#when-to-continue) says.
 7. To continue, call `append_round` with a steering `prompt`. Put new evidence in `reference` and reactions to earlier answers in `snippets`. If the tool lacks `reference`, paste the new evidence verbatim in `prompt`. Otherwise stop.
 
 ## One model instead of a panel
@@ -210,7 +210,7 @@ After each usable round you have one job before deciding whether to continue: sy
 
 Don't dump the transcript. Mumo produces structure; your job is to translate it into "here's what the panel thinks and what to do next." Surface the round's `Web URL` so the user can open the round in mumo directly — an owner-only link to their session.
 
-Then align with the user on whether to append a round.
+Then decide on another round as [When to continue](#when-to-continue) says.
 
 More at `references/synthesis.md`.
 
