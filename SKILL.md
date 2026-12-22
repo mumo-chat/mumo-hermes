@@ -1,7 +1,7 @@
 ---
 name: mumo
 description: For contested decisions or questions with multiple defensible framings, connects to AI models from different labs (Claude, GPT, Gemini, Grok, Kimi, and more) via mumo's MCP server. Runs a multi-model deliberation, where the models answer the prompt and then react to each other's answers, or asks a single model for a second opinion. Use for architecture/product decisions, design and plan review before implementation, pre-launch pressure tests, or when the user explicitly requests a panel, a second opinion from another model, or another lab's model. Especially valuable before implementing changes touching auth, security, tokens, payments, data exposure, or migrations.
-version: 0.12.0
+version: 1.0.0
 author: mumo
 license: MIT
 platforms: [linux, macos, windows]
@@ -253,6 +253,10 @@ The panel does not need to converge. Sometimes the right output is a clear map o
 In Hermes' tool registry these surface as `mcp_mumo_create_deliberation`, `mcp_mumo_wait_for_round`, etc.
 
 Omit `models` and mumo selects the panel. If the user names a lab or family ("ask Gemini", "get GPT's view"), pass the family name as the model: `"claude"`, `"gpt"`, `"gemini"`, and so on. It resolves to that family's default on the user's plan, and the ack says which model it chose. If the user names two or three ("ask Claude and GPT"), pass them all in `create_deliberation`'s `models`. Call `list_models` when the user wants one specific model, a cheaper or stronger one, or to see what their plan includes. If the ack notes that a model is from the same lab as you, tell the user: a different lab gives a more independent opinion. More on model selection: `references/model-selection.md`.
+
+## Reasoning level
+
+Each model runs at a default reasoning level, shown in `list_models`. mumo Premium users can set `response_reasoning` on `create_deliberation`, `ask_a_model` or `append_round`. Use it when the user asks for more or less reasoning, choosing from the options `list_models` shows. On a panel it applies to every model. To set one model's level, name the panel in `models` and use `model_options`. A choice stays in effect for later rounds until you send a new one.
 
 ## Reference
 
